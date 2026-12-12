@@ -1,17 +1,17 @@
 // stores all the books
 let myLibrary = [];
 // Book Constructor
-function Book(name, author, pages, readStatus, id) {
+function Book(name, author, pages, readStatus) {
     this.name = name;
     this.author = author;
     this.pages = pages;
     this.readStatus = readStatus;
-    this.id = id;
+    this.id = crypto.randomUUID();
 }
 
 function addBookToLibrary(name, author, pages, readStatus) {
-    let id = crypto.randomUUID();
-    let book = new Book(name, author, pages, readStatus, id);
+   
+    let book = new Book(name, author, pages, readStatus);
     myLibrary.push(book);
 }
 
@@ -23,10 +23,8 @@ function displayBooks(myLibrary) {
 
         let card = document.createElement("div");
         card.classList.add("card");
-        card.dataset.id = element.id;
-
         let title = document.createElement("div");
-        title.textContent = `author: ${element.name}`;
+        title.textContent = `name: ${element.name}`;
         let author = document.createElement("div");
         author.textContent = `author: ${element.author}`;
         let pages = document.createElement('div');
@@ -36,10 +34,10 @@ function displayBooks(myLibrary) {
             readStatus.textContent = `Read Status: Has been read`;
         else
             readStatus.textContent = `Read Status: Has not been read yet`;
-
         let removeBtn = document.createElement("button");
         removeBtn.textContent = `DELETE`;
         removeBtn.classList.add("removeBtn");
+        removeBtn.dataset.id = element.id;
 
 
         card.appendChild(title);
@@ -48,12 +46,24 @@ function displayBooks(myLibrary) {
         card.appendChild(readStatus);
         card.appendChild(removeBtn);
         main.appendChild(card);
+        // Delete Book from lib
+        removeBtn.addEventListener('click', (e)=>{
+            let target = e.target.dataset.id;
+            myLibrary.forEach((ele, index) => {
+                if(ele.id == target)
+                    myLibrary.splice(index, 1);
+
+            });
+            card.remove()
+
+        })
+
     });
 }
 
 let addNewBook = document.querySelector("#newBook");
-addNewBook.addEventListener('click', () => {
-
+addNewBook.addEventListener('click', (e) => {
+    
     let dlg = document.querySelector("dialog");
     dlg.showModal();
 
